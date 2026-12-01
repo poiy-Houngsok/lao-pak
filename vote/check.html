@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<!-- TYSK · ກວດການເຊື່ອມຕໍ່ຂອງແອັບຄະແນນ · v1.0 · 2026-12-01 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ກວດການເຊື່ອມຕໍ່ · ແອັບຄະແນນ</title>
+<style>
+body{margin:0;font-family:'Phetsarath OT','Saysettha OT','Noto Sans Lao',sans-serif;background:#fff6ee;color:#2a1640;padding:18px}
+h1{font-size:22px;margin:0 0 6px}
+p{margin:6px 0;line-height:1.6}
+.row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:16px}
+.row b{font-size:22px;margin-left:10px;white-space:nowrap}
+.ok{color:#0a8a5a}.bad{color:#c0264b}.wait{color:#999}
+.sum{margin-top:14px;padding:14px;border-radius:14px;font-weight:700;font-size:17px;line-height:1.6}
+.sum.good{background:#dcf7ea;color:#0a6a46}.sum.badbg{background:#ffe1e8;color:#8a1634}
+small{color:#7a6a88;word-break:break-all}
+button{font:inherit;font-size:17px;padding:10px 22px;border:0;border-radius:12px;background:#ff3d81;color:#fff;margin-top:12px}
+a{color:#b2470d;font-weight:700}
+</style>
+</head>
+<body>
+<h1>ກວດການເຊື່ອມຕໍ່ຂອງແອັບຄະແນນ</h1>
+<p>ລໍຖ້າປະມານ 10 ວິນາທີ ແລ້ວແຄັບໜ້າຈໍທັງໝົດສົ່ງໃຫ້ຫົວໜ້າສາງ</p>
+<div id="list"></div>
+<div id="sum"></div>
+<p><small id="info"></small></p>
+<button onclick="location.reload()">ກວດໃໝ່</button>
+<p><a href="./">ເປີດແອັບຄະແນນ</a></p>
+<script>
+var SB = 'https://nqsfauuwwcanzbbmvixy.supabase.co';
+var KEY = 'sb_publishable_O-W1mPh8GlRxxAJNjXICtw_ntFUNOi2';
+var tests = [
+  { n: 'ເວັບແອັບ (github.io)', u: './manifest.json?t=', o: {}, need: true },
+  { n: 'ຖານຂໍ້ມູນ: ອ່ານລາຍຊື່', u: SB + '/rest/v1/vote_people?select=id&t=', o: { headers: { apikey: KEY } }, need: true },
+  { n: 'ຖານຂໍ້ມູນ: ກວດ PIN', u: SB + '/rest/v1/rpc/vote_check?t=', o: { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{"p_person":"x","p_pin":"0"}' }, need: true },
+  { n: 'ລະບົບອັບໂຫລດໄຟລ໌', u: SB + '/functions/v1/vote-files?t=', o: { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"action":"ping"}' }, need: true },
+  { n: 'ບ່ອນເກັບໄຟລ໌', u: SB + '/storage/v1/object/public/profile-files/ping.txt?t=', o: {}, need: true, anyStatus: true },
+  { n: 'Netlify (ລິ້ງເກົ່າ)', u: 'https://tysk-khanaen.netlify.app/manifest.json?t=', o: { mode: 'no-cors' }, need: false },
+  { n: 'Google Fonts', u: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Lao&t=', o: { mode: 'no-cors' }, need: false }
+];
+var list = document.getElementById('list'), done = 0, badNeed = 0;
+function row(t) {
+  var d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = '<span>' + t.n + '</span><b class="wait">…</b>'; list.appendChild(d); return d.lastChild;
+}
+function finish() {
+  if (++done < tests.length) return;
+  var s = document.getElementById('sum');
+  if (badNeed === 0) { s.className = 'sum good'; s.innerHTML = '✅ ມືຖືນີ້ໃຊ້ແອັບຄະແນນໄດ້ທຸກຢ່າງ. <a href="./">ກົດເປີດແອັບ</a>'; }
+  else { s.className = 'sum badbg'; s.textContent = '❌ ມີ ' + badNeed + ' ຢ່າງທີ່ເຄືອຂ່າຍນີ້ເຂົ້າບໍ່ໄດ້. ແຄັບໜ້າຈໍນີ້ສົ່ງໃຫ້ຫົວໜ້າສາງ ແລະ ລອງປ່ຽນ Wi‑Fi ↔ ເນັດມືຖື ແລ້ວກວດໃໝ່.'; }
+}
+function run(t) {
+  var b = row(t), t0 = Date.now(), fin = false;
+  function end(ok, why) {
+    if (fin) return; fin = true;
+    b.className = ok ? 'ok' : 'bad';
+    b.textContent = (ok ? '✅ ' : '❌ ') + (ok ? ((Date.now() - t0) + ' ms') : why);
+    if (!ok && t.need) badNeed++;
+    finish();
+  }
+  var timer = setTimeout(function () { end(false, 'ຊ້າເກີນ'); }, 12000);
+  if (!window.fetch) { end(false, 'browser ເກົ່າ'); return; }
+  fetch(t.u + Date.now(), t.o).then(function (r) {
+    clearTimeout(timer);
+    end(t.o.mode === 'no-cors' || t.anyStatus || r.status < 500, 'HTTP ' + r.status);
+  }, function () { clearTimeout(timer); end(false, 'ເຂົ້າບໍ່ໄດ້'); });
+}
+document.getElementById('info').textContent = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC · ' + navigator.userAgent +
+  (navigator.connection && navigator.connection.effectiveType ? ' · ' + navigator.connection.effectiveType : '');
+for (var i = 0; i < tests.length; i++) run(tests[i]);
+</script>
+</body>
+</html>
