@@ -1,0 +1,50 @@
+{
+ "name": "ບັນຊີສາງ ຂະໜົມລາວ",
+ "short_name": "ບັນຊີສາງ",
+ "description": "ລະບົບເບິກອອກ ຮັບເຂົ້າ ສົ່ງຄືນ ແລະ ລາຍງານສະຕ໊ອກສາງ",
+ "lang": "lo",
+ "start_url": "./",
+ "scope": "./",
+ "id": "sang-khanomlao",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#070C18",
+ "theme_color": "#0B1220",
+ "icons": [
+  {
+   "src": "icons/app192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon_app.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/app192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ຂໍເບິກເຄື່ອງ",
+   "short_name": "ຂໍເບິກ",
+   "url": "./#issue"
+  },
+  {
+   "name": "ສາງທັງໝົດ",
+   "short_name": "ສາງ",
+   "url": "./#allstock"
+  },
+  {
+   "name": "ລາຍງານ",
+   "short_name": "ລາຍງານ",
+   "url": "./#report"
+  }
+ ]
+}

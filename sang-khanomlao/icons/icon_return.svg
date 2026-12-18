@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+ <stop offset="0" stop-color="#C07BFF"/><stop offset="1" stop-color="#7A1FD1"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+ <stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="obj" x1="0" y1="0" x2="0.6" y2="1">
+ <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#E4ECF7"/></linearGradient>
+<linearGradient id="obj2" x1="0" y1="0" x2="0.6" y2="1">
+ <stop offset="0" stop-color="#E0BCFF"/><stop offset="1" stop-color="#C07BFF"/></linearGradient>
+<linearGradient id="obj3" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F2B23C"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="170%" height="170%">
+ <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#06122B" flood-opacity=".38"/></filter>
+<filter id="shs" x="-30%" y="-30%" width="170%" height="170%">
+ <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#06122B" flood-opacity=".30"/></filter>
+</defs>
+<path d="M160 8h192c92 0 152 60 152 152v192c0 92-60 152-152 152H160C68 504 8 444 8 352V160C8 68 68 8 160 8Z" fill="url(#g)"/>
+<path d="M160 8h192c92 0 152 60 152 152v192c0 92-60 152-152 152H160C68 504 8 444 8 352V160C8 68 68 8 160 8Z"
+  fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="5"/>
+<path d="M160 16h192c86 0 144 58 144 144v34c-60-44-160-70-240-70S76 150 16 194v-34C16 74 74 16 160 16Z" fill="url(#gloss)"/>
+<g filter="url(#sh)">
+<rect x="156" y="256" width="200" height="150" rx="18" fill="url(#obj)"/>
+<rect x="156" y="256" width="200" height="44" rx="18" fill="url(#obj2)"/>
+<rect x="238" y="256" width="36" height="150" fill="#C7D6EA" opacity=".8"/>
+<g filter="url(#shs)">
+<path d="M166 212a98 98 0 1 1 26 62" fill="none" stroke="url(#obj3)" stroke-width="28" stroke-linecap="round"/>
+<path d="M120 170l46 44 46-44" fill="none" stroke="url(#obj3)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g></svg>
